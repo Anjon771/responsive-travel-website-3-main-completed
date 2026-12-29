@@ -1,21 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GoTravel | Postcards</title>
-<meta name="description" content="A table full of travel postcards. Move them, turn them over, write on the back and post them.">
-<link rel="icon" href="img/santorini.webp">
-<link rel="preload" href="fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel | Go somewhere blue</title>
+<meta name="description" content="A travel page with four places that turn like postcards as you scroll, trips to choose and a plan to send.">
+<link rel="icon" href="img/dome.webp">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><h1>GoTravel</h1><p id="help">Move the cards around. Turn one over and write on it.</p></header>
-<main id="table" aria-label="Postcards"></main>
-<div class="bar"><button id="throw" type="button">Throw them again</button><button id="tidy" type="button">Tidy up</button><button id="turn" type="button" class="main">Turn this one over</button><button id="post" type="button" class="main">Post it</button></div>
-<div class="box" id="box" aria-hidden="true"><i></i><b>Post</b></div>
-<p class="sr" id="say" role="status"></p>
-<p class="by"><a href="https://github.com/Anjon771">Redesigned by Anjon</a></p>
-<script src="script.js"></script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#main">Travel</a>
+  <nav aria-label="Main"><a href="#make">Postcards</a><a href="#menu">Trips</a><a href="#about">About us</a><a href="#find">Season</a></nav>
+  <button id="open" type="button"></button>
+</div></header>
+<main id="main">
+<section class="hero" id="hero"><div class="stage">
+<div class="bgp"><img src="img/bg.webp" alt="A small beach between green cliffs and blue water" width="1400" height="933"></div>
+  <h1><span><i>Go somewhere</i></span> <span><i>blue</i></span></h1>
+  <div class="prod" aria-hidden="true"><img src="img/dome.webp" alt="" width="500" height="550"><img src="img/boats.webp" alt="" width="500" height="550"></div>
+  <div class="say"><p>Islands, lakes and the long way round. We book the boring parts.</p><a class="btn" href="#menu">Find a trip</a></div>
+</div></section>
+
+<section class="make" id="make"><div class="pin"><div class="wrap two">
+  <div class="show" aria-hidden="true"><figure><img src="img/d.webp" alt="" width="1000" height="700" loading="lazy"><figcaption>Lake Sorapis</figcaption></figure><figure><img src="img/c.webp" alt="" width="1000" height="700" loading="lazy"><figcaption>Piaynemo</figcaption></figure><figure><img src="img/b.webp" alt="" width="1000" height="700" loading="lazy"><figcaption>Peyto Lake</figcaption></figure><figure><img src="img/a.webp" alt="" width="1000" height="700" loading="lazy"><figcaption>McWay Falls</figcaption></figure></div>
+  <div><h2>Four postcards</h2><ol id="steps">
+    <li><h3>Start with the waterfall</h3><p>It falls straight onto the beach, and you cannot go down. It is better that way.</p></li>
+    <li><h3>Then the wolf-shaped lake</h3><p>Go early. By ten there is a queue for the same photo.</p></li>
+    <li><h3>A hundred small islands</h3><p>Climb the wooden stairs, then stop counting.</p></li>
+    <li><h3>End somewhere cold</h3><p>The water is that colour all summer, and nobody swims for long.</p></li>
+  </ol></div>
+</div></div></section>
+
+<section class="menu" id="menu"><div class="wrap"><h2 class="rise">Trips</h2><div id="filter" role="group" aria-label="Filter"></div><ul id="list"></ul></div></section>
+
+<section class="about" id="about"><div class="wrap two">
+  <div><h2 class="rise">We go first</h2><p class="rise">Somebody from our office has slept in every hotel on this page. If the shower was bad, it is not here.</p><p class="rise">One person plans your trip and answers when a ferry does not come.</p></div>
+  <div class="pic2 rise"><img src="img/town.webp" alt="A village on green cliffs above clear water" width="800" height="800" loading="lazy"></div>
+</div></section>
+<section class="info" id="find"><div class="wrap two">
+  <div class="pic2 rise"><img src="img/peak.webp" alt="A blue lake between dark snowy mountains" width="800" height="650" loading="lazy"></div>
+  <div><h2 class="rise">Go in May</h2><p class="rise">Or in September. The water is warm, the prices are not silly, and you can sit down for lunch.</p><p class="rise"><a class="btn" href="#menu">Choose a trip</a></p></div>
+</div></section>
+</main>
+<footer>
+<p class="word" aria-hidden="true" style="font-size:min(27vw,440px)"><span style="--i:0">T</span><span style="--i:1">r</span><span style="--i:2">a</span><span style="--i:3">v</span><span style="--i:4">e</span><span style="--i:5">l</span></p><div class="wrap foot"><p>Send your mother a photo.</p>
+  <p>This is a demo website. Prices and orders are examples.<br>Redesigned by <a href="https://github.com/Anjon771">Anjon</a></p>
+</div></footer>
+<dialog id="cart" aria-labelledby="ct"><h2 id="ct">Your plan</h2><ul id="rows"></ul>
+  <p class="total"><span>Total</span><span id="sum"></span></p>
+  <div class="acts"><button class="btn" id="pay" type="button">Ask for dates</button><button id="shut" type="button">Close</button></div>
+  <p id="done" role="status"></p></dialog>
+<script src="data.js"></script>
+<script src="shop.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>
